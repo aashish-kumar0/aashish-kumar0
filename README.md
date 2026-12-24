@@ -1,65 +1,59 @@
-<h1 align="center">Hi, I'm Aashish Kumar 👋</h1>
-<h4 align="center">Full-stack developer · C++ problem solver · B.Tech CSE ’27</h4>
+# Aashish Kumar
 
-<p align="center">
-<img width="650" alt="900+ DSA problems solved · GATE 2026 qualified · Smart India Hackathon runner-up" src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=28&pause=1600&color=2F81F7&center=true&vCenter=true&width=650&height=65&lines=900%2B+DSA+problems+solved;GATE+2026+qualified;Smart+India+Hackathon+runner-up;Building+with+Next.js+and+Node.js">
-</p>
-<p align="center">
-<a href="https://www.linkedin.com/in/aashishkumar2101/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge"></a>
-<a href="https://github.com/aashish-kumar0/ShopSense"><img alt="ShopSense" src="https://img.shields.io/badge/ShopSense-6D43CA?style=for-the-badge&logo=github"></a>
-<a href="https://github.com/aashish-kumar0/DSA-CPP"><img alt="DSA in C++" src="https://img.shields.io/badge/DSA_in_C%2B%2B-00599C?style=for-the-badge&logo=cplusplus"></a>
-</p>
+**Full-stack developer · Jaipur, India · Open to SDE roles**
 
----
+I build AI search tools and real-time systems. At [ShopSense](https://github.com/aashish-kumar0/ShopSense), I’m working on a question I ask whenever I shop online — which deal actually fits what I need?
 
-### 🚀 About me
+[Portfolio](https://aashish-kumar.vercel.app/) · [LinkedIn](https://linkedin.com/in/aashishkumar2101) · [Email](mailto:a1234ashishkumar@gmail.com) · [C++ solutions](https://github.com/aashish-kumar0/DSA-CPP)
 
-- 🎓 I study computer science at **JECRC, Jaipur** and graduate in 2027.
-- 🛒 I built **[ShopSense](https://github.com/aashish-kumar0/ShopSense)** to compare prices across stores and explain product recommendations using retrieved product data.
-- 🗺️ With **[EduSafe 360](https://github.com/aashish-kumar0/EduSafe-360)**, I worked on real-time location sharing for school emergency response.
-- 🧩 I solve graph and dynamic programming problems in **C++**. In open source, I'm interested in TypeScript tools and backend libraries.
+## Competitive programming
 
-### 🛠️ Tech stack
+[![928 problems solved across five platforms. LeetCode rating 1,631, peak 1,653. Daily activity and contest history as of 24 December 2026.](./coding-activity.svg)](https://aashish-kumar.vercel.app/#Coding)
 
-<table>
-<tr><td width="33%" valign="top"><h4>Languages</h4>
-<img alt="C++" src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white">
-<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
-<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
-</td>
-<td width="33%" valign="top"><h4>Frontend</h4>
-<img alt="React" src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=white">
-<img alt="Next.js" src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white">
-<img alt="Tailwind" src="https://img.shields.io/badge/Tailwind-087EA4?style=for-the-badge&logo=tailwindcss&logoColor=white">
-</td>
-<td width="33%" valign="top"><h4>Backend</h4>
-<img alt="Node.js" src="https://img.shields.io/badge/Node.js-357A38?style=for-the-badge&logo=nodedotjs&logoColor=white">
-<img alt="Express" src="https://img.shields.io/badge/Express-30363D?style=for-the-badge&logo=express&logoColor=white">
-<img alt="Socket.io" src="https://img.shields.io/badge/Socket.io-111111?style=for-the-badge&logo=socketdotio&logoColor=white">
-</td></tr>
-<tr><td width="33%" valign="top"><h4>Data</h4>
-<img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-176C46?style=for-the-badge&logo=mongodb&logoColor=white">
-<img alt="Redis" src="https://img.shields.io/badge/Redis-B91C1C?style=for-the-badge&logo=redis&logoColor=white">
-<img alt="MySQL" src="https://img.shields.io/badge/MySQL-176A92?style=for-the-badge&logo=mysql&logoColor=white">
-</td>
-<td width="33%" valign="top"><h4>Search and AI</h4>
-<img alt="LangChain" src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white">
-<img alt="Pinecone" src="https://img.shields.io/badge/Pinecone-111827?style=for-the-badge&logo=pinecone&logoColor=white">
-<img alt="RAG" src="https://img.shields.io/badge/RAG-6554C0?style=for-the-badge&logo=rag&logoColor=white">
-</td>
-<td width="33%" valign="top"><h4>Tools</h4>
-<img alt="Git" src="https://img.shields.io/badge/Git-E44C30?style=for-the-badge&logo=git&logoColor=white">
-<img alt="Docker" src="https://img.shields.io/badge/Docker-1673D1?style=for-the-badge&logo=docker&logoColor=white">
-<img alt="Postman" src="https://img.shields.io/badge/Postman-E54C20?style=for-the-badge&logo=postman&logoColor=white">
-</td></tr>
-</table>
+| Platform | Solved | Rating | Contests |
+| :--- | ---: | ---: | ---: |
+| [LeetCode](https://leetcode.com/u/IamVengeance12/) | 518 | **1,631** | 14 |
+| [Code360](https://www.naukri.com/code360/profile/739e3d89-12be-47dc-a143-240231d8133f) | 175 | — | — |
+| [GeeksforGeeks](https://www.geeksforgeeks.org/profile/aashishkumar01) | 172 | — | — |
+| [Codeforces](https://codeforces.com/profile/vengeance_21) | 60 | **1,146** | 5 |
+| [HackerRank](https://www.hackerrank.com/profile/a1234ashishkumar) | 3 | — | — |
 
-### 📊 GitHub activity
+Latest LeetCode result in the [24 Dec 2026 snapshot](https://aashish-kumar.vercel.app/#Coding) · Biweekly Contest 197 · Rank **6,278** · Rating change −22. [View Codolio](https://codolio.com/profile/aashishkr)
 
-<table>
-<tr><td width="60%"><img width="100%" alt="Aashish’s public GitHub statistics" src="https://github-readme-stats.vercel.app/api?username=aashish-kumar0&show_icons=true&theme=github_dark&hide_border=true&hide_rank=true"></td>
-<td rowspan="2"><img width="100%" alt="Languages in public repositories" src="https://github-readme-stats.vercel.app/api/top-langs/?username=aashish-kumar0&layout=donut-vertical&theme=github_dark&hide_border=true"></td></tr>
-<tr><td><img width="100%" alt="Contribution streak" src="https://streak-stats.demolab.com/?user=aashish-kumar0&theme=github-dark-blue&hide_border=true"></td></tr>
-<tr><td colspan="2"><img width="100%" alt="Recent GitHub contributions" src="https://github-readme-activity-graph.vercel.app/graph?username=aashish-kumar0&bg_color=0d1117&color=c9d1d9&line=f78135&point=58a6ff&area=true&hide_border=true"></td></tr>
-</table>
+## Selected work
+
+### [ShopSense](https://github.com/aashish-kumar0/ShopSense) · May 2026 – present
+
+When someone searches for “lightweight headphones,” Gemini identifies the category and embeds the query. Pinecone finds similar products, and MongoDB supplies price histories across stores. GPT-4o explains the trade-offs over Socket.io. Redis caches recommendations for seven days alongside the preferences that shaped them.
+
+### [EduSafe 360](https://github.com/aashish-kumar0/EduSafe-360) · Jul – Sep 2025
+
+I combined Google Maps and OpenWeatherMap data in role-based dashboards for **50+ institutions**. Schools can map local hazards, share locations in real time and rehearse floods, fires and earthquakes in AR and VR.
+
+### EaseMyResearch · Full-stack developer intern · Jan – Apr 2025
+
+I built Express APIs for **100+ active users**, added JWT authentication and role-based access, indexed MongoDB queries and shipped server-rendered Next.js pages on Vercel and Render.
+
+**Open source** · I worked on displaying and clearing the active language filter in [OpenNewsGrid #59](https://github.com/Aaqibhafeezkhan/OpenNewsGrid/pull/59). The PR closed without merging.
+
+## Background
+
+**JECRC, Jaipur** · B.Tech in Computer Science & Engineering · Class of 2027 · CGPA 7.95/10  
+GATE 2026 qualified · Smart India Hackathon runner-up · CodeVita qualifier
+
+<details>
+<summary><strong>Technical skills and credentials</strong></summary>
+
+- **Languages** — C, C++, Java, JavaScript, TypeScript, SQL
+- **Frontend** — React, Next.js, Tailwind CSS, TanStack Query, Zustand, EJS
+- **Backend** — Node.js, Express, REST, WebSockets, Socket.io, BullMQ, Redis
+- **Data and AI** — MongoDB, MySQL, Pinecone, LangChain.js, Gemini, GPT-4o
+- **Design and delivery** — High-level and low-level system design, Git, Docker, Vercel, Render
+
+[OCI Certified Generative AI Professional](https://aashish-kumar.vercel.app/oracle-generative-ai.pdf) · Oracle, Oct 2025  
+OCI AI Foundations Associate · Oracle, 2025  
+Web Development · Infosys Springboard  
+MongoDB Basics · MongoDB University
+
+</details>
 
