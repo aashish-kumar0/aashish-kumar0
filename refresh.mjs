@@ -108,6 +108,11 @@ for(const [,name,value] of platforms){
 assert(/^[\w .()-]+$/.test(title))
 md=md.replace(/^Latest LeetCode result.*$/m,'Latest LeetCode result in the ['+end+' snapshot](https://aashish-kumar.vercel.app/#Coding) · '+title+' · Rank **'+rank+'** · Rating change '+delta+'. [View Codolio](https://codolio.com/profile/aashishkr/card)')
 fs.writeFileSync(filename,svg)
-if(previous!==filename) fs.unlinkSync(previous)
+// Cached profile HTML can still reference the previous chart after a refresh.
+if(previous!==filename){
+ for(const file of fs.readdirSync('.')){
+  if(/^coding-activity-[a-f0-9]{16}\.svg$/.test(file) && file!==previous && file!==filename) fs.unlinkSync(file)
+ }
+}
 fs.writeFileSync('README.md',md)
 

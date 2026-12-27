@@ -8,7 +8,7 @@ I build AI search tools and real-time systems. At [ShopSense](https://github.com
 
 ## Competitive programming
 
-[![940 problems solved. LeetCode rating 1,630, peak 1,653. Updated 27 Dec 2026.](./coding-activity-aa4b24cea878e35b.svg)](https://aashish-kumar.vercel.app/#Coding)
+[![940 problems solved. LeetCode rating 1,630, peak 1,653. Updated 27 Dec 2026.](./coding-activity-e0c1004126ddbd31.svg)](https://aashish-kumar.vercel.app/#Coding)
 
 | Platform | Solved | Rating | Contests |
 | :--- | ---: | ---: | ---: |
