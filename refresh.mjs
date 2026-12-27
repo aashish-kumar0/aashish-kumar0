@@ -6,26 +6,55 @@ async function get(url,file){
  assert(res.ok,file+' HTTP '+res.status)
  return res.text()
 }
-const p=await get('https://aashish-kumar.vercel.app/','site')
-const card=(await get('https://codolio.com/profile/aashishkr/card','card')).replaceAll('\\"','"')
-const [,total,days]=p.match(/Questions solved<strong>(\d+)<\/strong>.*?Active days<strong>(\d+)/)
-const direct=card.match(/"codolioCardDetails":\{"totalActiveDays":(\d+),"totalQuestionsSolved":(\d+)/)
-const synced=direct && direct[1]===days && direct[2]===total
-if(!synced) console.warn('Using consistent portfolio snapshot while Codolio syncs')
-const solved=synced?direct[2]:total,active=synced?direct[1]:days
-const [,sum,best,current]=p.match(/Submissions <b>(\d+).*?Max streak <b>(\d+).*?Current streak <b>(\d+)/)
-const platforms=[...p.matchAll(/class="difficulty" href="[^"]+"><i[^>]*><\/i>([^<]+)<b>(\d+)/g)]
-assert.equal(platforms.reduce((s,m)=>s+Number(m[2]),0),+total)
-const contests=[...p.matchAll(/<strong>(\d+)<\/strong><b>(\d+)<\/b><\/a>/g)]
-assert.equal(contests.length,2)
-const [[,lc,n],[,cf,m]]=contests
-const ratings=[...p.matchAll(/aria-label="[^"]+, rating (\d+)"/g)].map(x=>+x[1])
-assert.equal(ratings.at(-1),+lc)
-const data=[...p.matchAll(/aria-label="([\d-]+)(?: · |, )(\d+) (submissions|contributions)"/g)]
-const a=data.filter(x=>x[3]==='submissions'), b=data.filter(x=>x[3]==='contributions')
+const [raw,html]=await Promise.all([
+ get('https://api.codolio.com/profile?userKey=aashishkr','data'),
+ get('https://github.com/users/aashish-kumar0/contributions','gh')
+])
+const profiles=JSON.parse(raw).data.platformProfiles.platformProfiles
+const names={leetcode:'LeetCode',codestudio:'Code360',geeksforgeeks:'GeeksforGeeks',codeforces:'Codeforces',hackerrank:'HackerRank'}
+const platforms=Object.entries(names).map(([key,name])=>{
+ const value=profiles.find(p=>p.platform===key).totalQuestionStats.totalQuestionCounts
+ assert(Number.isInteger(value)&&value>=0)
+ return [null,name,value]
+})
 const count=arr=>arr.reduce((s,x)=>s+Number(x[2]),0)
-assert.equal(count(a),+sum)
-assert(a.length>=180 && b.length>=365)
+const solved=count(platforms)
+const contests=key=>profiles.find(p=>p.platform===key).contestActivityStats.contestActivityList.sort((a,b)=>a.contestDate-b.contestDate)
+const leet=contests('leetcode'),forces=contests('codeforces')
+const ratings=leet.map(c=>c.rating)
+const lc=ratings.at(-1),cf=forces.at(-1).rating,n=leet.length,m=forces.length
+assert(n>=2 && ratings.every(Number.isFinite) && Number.isFinite(cf))
+const {contestName:title,rank:position}=leet.at(-1)
+const rank=position.toLocaleString('en-US'),delta=lc-ratings.at(-2)
+const tips=new Map([...html.matchAll(/<tool-tip [^>]*for="([^"]+)"[^>]*>(No|[\d,]+) contributions? on/g)].map(([,id,v])=>[id,v==='No'?0:Number(v.replaceAll(',',''))]))
+const b=[...html.matchAll(/data-date="([\d-]+)"[^>]*id="([^"]+)"/g)].map(([,day,id])=>[null,day,tips.get(id)]).sort((x,y)=>x[1].localeCompare(y[1]))
+assert(b.length>=365 && b.length<=371)
+// GitHub may include activity in its yearly total that is absent from daily cells.
+assert(Number.isFinite(count(b)))
+const contributions=Number(html.match(/([\d,]+)\s+contributions?\s+in the last year/)[1].replaceAll(',',''))
+const days=new Map()
+for(const p of profiles){
+ for(const [stamp,v] of Object.entries(p.dailyActivityStatsResponse?.submissionCalendar??{})){
+  assert(Number.isInteger(v)&&v>=0)
+  if(v) days.set(+stamp,(days.get(+stamp)||0)+v)
+ }
+}
+const active=days.size
+assert(active>0)
+let best=0,current=0,last
+for(const t of [...days.keys()].sort((x,y)=>x-y)){
+ current=t-last===86400?current+1:1
+ best=Math.max(best,current)
+ last=t
+}
+const today=Math.floor(Date.now()/86400000)*86400
+if(today-last>86400) current=0
+const a=Array.from({length:184},(_,i)=>{
+ const t=today-(183-i)*86400
+ return [null,new Date(t*1000).toISOString().slice(0,10),days.get(t)||0]
+})
+const sum=count(a)
+console.log({solved,active,best,current,sum,contributions})
 const date=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
 const end=date(a.at(-1)[1])
 const num=v=>Number(v).toLocaleString('en-US')
@@ -43,7 +72,7 @@ label(32,208,date(a[0][1])+' – '+end)
 label(516,237,num(lc))
 label(670,233,'Peak '+num(peak)+'   /   '+n+' contests')
 label(805,382,end.split(' ').slice(1).join(' '))
-label(640,461,count(b)+' contributions in the last year')
+label(640,461,contributions+' contributions in the last year')
 function grid(arr,x,y,colors){
  const offset=new Date(arr[0][1]).getUTCDay()
  const bins={}
@@ -69,7 +98,7 @@ for(const [,name,value] of platforms){
  const stats=name==='LeetCode'?'**'+num(lc)+'** | '+n:name==='Codeforces'?'**'+num(cf)+'** | '+m:'— | —'
  md=md.replace(new RegExp('(\\| \\['+name+'\\]\\([^)]+\\) \\| ).*'),(_,prefix)=>prefix+value+' | '+stats+' |')
 }
-const [,delta,title,rank]=p.match(/<strong>\d+<\/strong><b>([-+\d]+)<\/b><\/div><h4>([^<]+)<\/h4><small>.*?Rank #<!-- -->([\d,]+)/)
+
 assert(/^[\w .()-]+$/.test(title))
 md=md.replace(/^Latest LeetCode result.*$/m,'Latest LeetCode result in the ['+end+' snapshot](https://aashish-kumar.vercel.app/#Coding) · '+title+' · Rank **'+rank+'** · Rating change '+delta+'. [View Codolio](https://codolio.com/profile/aashishkr/card)')
 fs.writeFileSync('coding-activity.svg',svg)
