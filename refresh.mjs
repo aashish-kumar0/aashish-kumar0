@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 async function get(url,file){
@@ -59,7 +60,10 @@ const date=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short
 const end=date(a.at(-1)[1])
 const num=v=>Number(v).toLocaleString('en-US')
 const peak=Math.max(...ratings)
-let svg=fs.readFileSync('coding-activity.svg','utf8')
+const readme=fs.readFileSync('README.md','utf8')
+const image=/!\[.*?\]\(\.\/(coding-activity(?:-[a-f0-9]{16})?\.svg)\)/
+const previous=readme.match(image)[1]
+let svg=fs.readFileSync(previous,'utf8')
 function label(x,y,value){
  const re=new RegExp('(<text x="'+x+'" y="'+y+'"[^>]*>)[^<]*')
  assert(re.test(svg))
@@ -92,7 +96,9 @@ const low=Math.min(...ratings)
 const pts=ratings.map((v,i)=>Math.round(520+i*364/(ratings.length-1))+','+Math.round(345-(v-low)*84/Math.max(1,peak-low)))
 svg=svg.replace(/<path fill="#ffbb6012"[\s\S]*?(?=<text x="516" y="382")/,'<path fill="#ffbb6012" d="M'+pts.join(' L')+'V353H520Z"/><polyline fill="none" stroke="#ffbb60" stroke-width="3" points="'+pts.join(' ')+'"/>'+pts.map(v=>'<circle cx="'+v.split(',')[0]+'" cy="'+v.split(',')[1]+'" r="4" fill="#ffbb60"/>').join(''))
 assert.equal(svg.match(/h13v13h-13Z/g).length,a.length+b.length)
-let md=fs.readFileSync('README.md','utf8').replace(/!\[.*?\]\(\.\/coding-activity.svg\)/,'!['+solved+' problems solved. LeetCode rating '+num(lc)+', peak '+num(peak)+'. Updated '+end+'.](./coding-activity.svg)')
+const version=createHash('sha256').update(svg.replaceAll('\r\n','\n')).digest('hex').slice(0,16)
+const filename='coding-activity-'+version+'.svg'
+let md=readme.replace(image,'!['+solved+' problems solved. LeetCode rating '+num(lc)+', peak '+num(peak)+'. Updated '+end+'.](./'+filename+')')
 for(const [,name,value] of platforms){
  assert(['LeetCode','Code360','GeeksforGeeks','Codeforces','HackerRank'].includes(name))
  const stats=name==='LeetCode'?'**'+num(lc)+'** | '+n:name==='Codeforces'?'**'+num(cf)+'** | '+m:'— | —'
@@ -101,6 +107,7 @@ for(const [,name,value] of platforms){
 
 assert(/^[\w .()-]+$/.test(title))
 md=md.replace(/^Latest LeetCode result.*$/m,'Latest LeetCode result in the ['+end+' snapshot](https://aashish-kumar.vercel.app/#Coding) · '+title+' · Rank **'+rank+'** · Rating change '+delta+'. [View Codolio](https://codolio.com/profile/aashishkr/card)')
-fs.writeFileSync('coding-activity.svg',svg)
+fs.writeFileSync(filename,svg)
+if(previous!==filename) fs.unlinkSync(previous)
 fs.writeFileSync('README.md',md)
 
