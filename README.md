@@ -8,7 +8,7 @@ I build AI search tools and real-time systems. At [ShopSense](https://github.com
 
 ## Competitive programming
 
-[![940 problems solved. LeetCode rating 1,630, peak 1,653. Updated 28 Dec 2026.](./coding-activity-e5735e792dfa3dbf.svg)](https://aashish-kumar.vercel.app/#Coding)
+[![940 problems solved. LeetCode rating 1,630, peak 1,653. Updated 29 Dec 2026.](./coding-activity-c139aa56c7a45771.svg)](https://aashish-kumar.vercel.app/#Coding)
 
 | Platform | Solved | Rating | Contests |
 | :--- | ---: | ---: | ---: |
@@ -18,7 +18,7 @@ I build AI search tools and real-time systems. At [ShopSense](https://github.com
 | [Codeforces](https://codeforces.com/profile/vengeance_21) | 67 | **1,524** | 6 |
 | [HackerRank](https://www.hackerrank.com/profile/a1234ashishkumar) | 3 | — | — |
 
-Latest LeetCode result in the [28 Dec 2026 snapshot](https://aashish-kumar.vercel.app/#Coding) · Biweekly Contest 197 · Rank **6,278** · Rating change -23. [View Codolio](https://codolio.com/profile/aashishkr/card)
+Latest LeetCode result in the [29 Dec 2026 snapshot](https://aashish-kumar.vercel.app/#Coding) · Biweekly Contest 197 · Rank **6,278** · Rating change -23. [View Codolio](https://codolio.com/profile/aashishkr/card)
 
 ## Selected work
 
