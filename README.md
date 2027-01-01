@@ -8,11 +8,11 @@ I build AI search tools and real-time systems. At [ShopSense](https://github.com
 
 ## Competitive programming
 
-[![947 problems solved. LeetCode rating 1,630, peak 1,653. Updated 1 Jan 2027.](./coding-activity-66df59703d5bf5e2.svg)](https://aashish-kumar.vercel.app/#Coding)
+[![951 problems solved. LeetCode rating 1,630, peak 1,653. Updated 1 Jan 2027.](./coding-activity-ff90228cc1d41338.svg)](https://aashish-kumar.vercel.app/#Coding)
 
 | Platform | Solved | Rating | Contests |
 | :--- | ---: | ---: | ---: |
-| [LeetCode](https://leetcode.com/u/IamVengeance12/) | 527 | **1,630** | 14 |
+| [LeetCode](https://leetcode.com/u/IamVengeance12/) | 531 | **1,630** | 14 |
 | [Code360](https://www.naukri.com/code360/profile/739e3d89-12be-47dc-a143-240231d8133f) | 175 | — | — |
 | [GeeksforGeeks](https://www.geeksforgeeks.org/profile/aashishkumar01) | 173 | — | — |
 | [Codeforces](https://codeforces.com/profile/vengeance_21) | 69 | **1,524** | 6 |
